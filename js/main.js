@@ -28,14 +28,4 @@ if (github) {
         console.error('Unable to display the GitHub heatmap.', error);
     });
 }
-// Shuffle the friends on each page load (Fisher-Yates), so no one is always first.
-const friendsList = document.querySelector('.friends-list');
-if (friendsList) {
-    const friends = [...friendsList.children];
-    for (let i = friends.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [friends[i], friends[j]] = [friends[j], friends[i]];
-    }
-    friendsList.append(...friends);
-}
 //# sourceMappingURL=main.js.map

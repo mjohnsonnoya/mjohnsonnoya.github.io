@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/avatar.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -60,6 +60,17 @@
         <!-- Hidden until they say it's OK to list them:
         -->
       </ul>
+      <!-- Shuffled here rather than in src/main.ts, which runs after the page is first drawn,
+           so the list never shows up in one order and then jumps to another. -->
+      <script>
+        {
+          // Fisher-Yates: move a random one of the first i friends to the end.
+          const list = document.querySelector('.friends-list');
+          for (let i = list.children.length; i > 0; i--) {
+            list.append(list.children[Math.floor(Math.random() * i)]);
+          }
+        }
+      </script>
     </section>
     <section class="section" aria-labelledby="elsewhere-heading">
       <h2 id="elsewhere-heading">Elsewhere</h2>

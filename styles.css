@@ -164,6 +164,9 @@ a:hover { text-decoration-thickness: 2px; }
   flex-shrink: 0;
 }
 .heatmap { position: relative; margin: 0; }
+/* Holds the calendar's space until its data loads, so the sections below don't jump. This is
+   the height heatmap.ts draws: 7 cells and 6 gaps, for 53 weeks or (on phones) ~9px cells. */
+.heatmap:empty { padding-top: max(75px, calc((100% + 2px) * 7 / 53 - 2px)); }
 
 /* Cell colors: an empty day, then four activity levels (heatmap.ts sets level-0 to level-4).
    Each calendar keeps its own hue so the two scales aren't read as one. More activity is
