@@ -66,13 +66,16 @@ fi
 git fetch --quiet || exit 1
 if [ -n "$(git rev-list 'HEAD..@{upstream}')" ]; then
   # GitHub has commits this copy doesn't (made on github.com, or by a workflow). Replay
-  # the review-count commits on top of them, but only when that can't touch uncommitted edits.
-  if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    echo "Not pushing: GitHub has newer commits and you have uncommitted changes."
-    echo "Run git pull when you're ready; the next sync will push."
+  # the review-count commits on top of them. Uncommitted edits are set aside for the replay
+  # and put back after it (--autostash). Putting them back can only conflict in a file
+  # that GitHub's new commits change, so wait if you have edits in one of those.
+  if [ -n "$(git diff --name-only --no-renames -z 'HEAD...@{upstream}' |
+    xargs -0 git status --porcelain --untracked-files=no --)" ]; then
+    echo "Not pushing: GitHub has newer commits that change files you have uncommitted edits in."
+    echo "Commit or stash those edits and run git pull --rebase; the next sync will push."
     exit 0
   fi
-  git rebase --quiet '@{upstream}' || {
+  git rebase --quiet --autostash '@{upstream}' || {
     git rebase --abort
     echo "Could not catch up with GitHub; nothing pushed."
     exit 1

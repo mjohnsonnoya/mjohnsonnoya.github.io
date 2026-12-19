@@ -24,4 +24,9 @@ Link it, don't copy it: the add-on finds the website as the folder that contains
   so syncing doesn't count as a GitHub contribution or show up in the GitHub heatmap.
 - It pushes only when its own commits are the only ones GitHub doesn't have yet. If you
   have unpushed commits of your own, it waits, and the counts go up with your next push.
+- When GitHub has commits this copy doesn't (the GitHub heatmap workflow adds one a day),
+  it replays its own commits on top of them before pushing. Uncommitted edits are set
+  aside for that and put back afterwards (`git rebase --autostash`); edits you had staged
+  come back unstaged. If GitHub's new commits change a file you have uncommitted edits
+  in, it waits instead.
 - `push.log` in this folder records what happened on each run.
